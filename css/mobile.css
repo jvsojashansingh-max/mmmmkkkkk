@@ -1,0 +1,145 @@
+/* Mobile-only UI layer (desktop remains unchanged) */
+
+@media (max-width: 768px) {
+  body.mobile-nav-enabled {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Only hide the old hamburger/sidebar when bottom-nav is active */
+  body.mobile-nav-enabled .mobile-menu-toggle {
+    display: none !important;
+  }
+  body.mobile-nav-enabled .sidebar {
+    display: none !important;
+  }
+  body.mobile-nav-enabled #mobileOverlay {
+    display: none !important;
+  }
+
+  /* Bottom nav */
+  #mobileBottomNav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    height: 64px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: center;
+  }
+
+  #mobileBottomNav button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    height: 64px;
+    padding: 8px 6px;
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    justify-items: center;
+    font: inherit;
+    color: rgba(17, 24, 39, 0.75);
+  }
+
+  #mobileBottomNav .mnav-ico {
+    font-size: 18px;
+    line-height: 18px;
+  }
+  #mobileBottomNav .mnav-lbl {
+    font-size: 11px;
+    line-height: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+  }
+
+  #mobileBottomNav button.active {
+    color: #2563eb;
+  }
+
+  /* More sheet */
+  #mobileSheetOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+    z-index: 10000;
+    display: none;
+  }
+  #mobileSheetOverlay.active {
+    display: block;
+  }
+
+  #mobileMoreSheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10001;
+    background: #fff;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(110%);
+    transition: transform 160ms ease;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    max-height: 72vh;
+    overflow: auto;
+  }
+  #mobileMoreSheet.active {
+    transform: translateY(0);
+  }
+
+  .mobile-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px 12px;
+  }
+  .mobile-sheet-header .title {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .mobile-sheet-header .close {
+    border: 0;
+    background: rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-weight: 700;
+  }
+
+  .mobile-sheet-list {
+    display: grid;
+    gap: 8px;
+  }
+  .mobile-sheet-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    background: rgba(2, 132, 199, 0.02);
+  }
+  .mobile-sheet-item .ico {
+    font-size: 18px;
+    line-height: 18px;
+  }
+  .mobile-sheet-item .txt {
+    font-weight: 650;
+    color: #0f172a;
+  }
+  .mobile-sheet-item.danger {
+    background: rgba(239, 68, 68, 0.06);
+    border-color: rgba(239, 68, 68, 0.18);
+  }
+}
+
